@@ -64,16 +64,18 @@ a 4 5 0 1 3 1
 ## Generalized Min-Cost Flows
 
 The formulation of the **generalized min-cost flow problem** problem we use is given by:
+
 $$\begin{equation}\tag{GMCF}
 \begin{aligned}
     \min_{x}\quad &\sum_{a \in A} c_a\, x_a, &&\\
-    \text{s.t.}\quad &\sum_{a \in \delta^+(v)} x_a - \sum_{a \in \delta^-(v)} \mu_a\, x_a = b_v &&\quad\forall v \in V,\; b_v \leq 0, \\
-    &\sum_{a \in \delta^+(v)} x_a - \sum_{a \in \delta^-(v)} \mu_a\, x_a \leq b_v &&\quad\forall v \in V,\; b_v > 0, \\
+    \text{s.t.}\quad &\sum_{a \in \delta^+(v)} x_a - \sum_{a \in \delta^-(v)} \mu_a x_a = b_v &&\quad\forall v \in V,\; b_v \leq 0, \\
+    &\sum_{a \in \delta^+(v)} x_a - \sum_{a \in \delta^-(v)} \mu_a x_a \leq b_v &&\quad\forall v \in V,\; b_v > 0, \\
     &0 \leq x_a \leq u_a &&\quad\forall a \in A.
 \end{aligned}
 \end{equation}$$
 
 By setting `gmcf/edgeformulation = true` we can solve this problem with an LP solver of our choice. By additionally activating `gmcf/super_nodes = true` we can create additional nodes $s$ and $t$ (and corresponding arcs) and solve the formulation:
+
 $$\begin{equation}\tag{GMCF-A}
 \begin{aligned}
     \min_{x} \quad &\sum_{a \in A} c_a \, x_a, && \\
@@ -84,6 +86,7 @@ $$\begin{equation}\tag{GMCF-A}
 \end{equation}$$
 
 By default we solve the path formulation given by:
+
 $$\begin{equation}\tag{GMCF-P}
 \begin{aligned}
     \min_{x}\quad &\sum_{P \in \mathcal{P}} c_P\,x_P, & \\
@@ -92,6 +95,7 @@ $$\begin{equation}\tag{GMCF-P}
     &x_P \geq 0 &&\forall P \in \mathcal{P},
 \end{aligned}
 \end{equation}$$
+
 where the pricing problem (a generalized shortest path problem) is solved by dynamic programming. The column generation can be initialized by activating a greedy heuristic with `heuristics/greedypaths/freq = 0` (run in root node). The dynamic separation of the capacity constraints can be activated with `gmcf/lazycapconss = true`.
 
 ## License
