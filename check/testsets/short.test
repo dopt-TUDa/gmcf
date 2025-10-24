@@ -1,0 +1,7 @@
+../graphs/short/N3_5.DIMACS
+../graphs/short/N3_5_effs.DIMACS
+../graphs/short/multiple_sources.DIMACS
+../graphs/short/multiple_targets.DIMACS
+../graphs/short/heuristicbreak.dmx
+../graphs/short/grid3x3.dmx
+../graphs/short/nonbasicpath.dmx

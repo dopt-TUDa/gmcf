@@ -1,0 +1,7 @@
+heuristics/greedypaths/freq = 0
+
+gmcf/lazycapconss = true
+
+pricing/dynamicpr/stabilization = true
+pricing/dynamicpr/initsmoothingparam = 0.5
+pricing/dynamicpr/useprevduals = true

@@ -1,0 +1,4 @@
+gmcf/edgeformulation = true
+gmcf/super_nodes     = true
+lp/initalgorithm     = c
+lp/resolvealgorithm  = c

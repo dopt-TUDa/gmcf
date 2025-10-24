@@ -1,0 +1,19 @@
+c small example
+c with multiple targets
+c 
+c opt: 22
+c vars (1,2) = 2
+c      (3,1) = 2
+c      (3,4) = 2
+c
+p min 5 7
+n 3 5
+n 2 -1
+n 4 -2
+a 1 2 0 5 4 0.5
+a 2 3 0 2 0 1
+a 3 1 0 4 5 1
+a 1 4 0 4 4 0.5
+a 3 4 0 2 2 1
+a 4 5 0 4 1 1
+a 5 1 0 4 2 1

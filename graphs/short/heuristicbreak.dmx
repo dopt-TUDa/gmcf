@@ -1,0 +1,16 @@
+c a small graph whare the greedy heuristic should not find an optimal solution
+c
+c opt: 2
+c optmial is choosing the paths (1, 2, 4) and (1, 3, 4) and sending one unit of flow each
+c the heuristic should find the path (1, 2, 3, 4) first and is then left with the remaining expensive path (1, 4)
+c
+p min 4 6
+n 1 5
+n 4 -2
+a 1 2 0 1 0 1 
+a 1 3 0 1 1 1 
+a 1 4 0 1 9 1 
+a 2 3 0 1 0 1 
+a 2 4 0 1 1 1 
+a 3 4 0 1 0 1 
+

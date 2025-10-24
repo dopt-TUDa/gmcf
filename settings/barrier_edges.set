@@ -1,0 +1,5 @@
+gmcf/edgeformulation = true
+gmcf/super_nodes     = true
+lp/initalgorithm     = b
+lp/resolvealgorithm  = b
+numerics/dualfeastol = 1e-4

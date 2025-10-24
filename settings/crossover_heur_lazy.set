@@ -1,0 +1,5 @@
+
+lp/initalgorithm     = c
+lp/resolvealgorithm  = c
+heuristics/greedypaths/freq = 0
+gmcf/lazycapconss = true

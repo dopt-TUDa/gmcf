@@ -1,0 +1,7 @@
+=opt= N3_5                             3
+=opt= N3_5_effs                        7.5
+=opt= multiple_sources                 4.5
+=opt= multiple_targets                22
+=opt= heuristicbreak                   2
+=opt= grid3x3                          9
+=opt= nonbasicpath                   155.5
