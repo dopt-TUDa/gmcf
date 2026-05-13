@@ -42,11 +42,12 @@ include $(SCIPDIR)/make/make.project
 # basic definitions
 #-----------------------------------------------------------------------------
 
-VERSION		=	1.0
+VERSION		=	1.1
 TEST		=	short
 
 # overwrite flags for dependencies
 DFLAGS          =       -MMD
+CXXFLAGS       +=      -std=c++11
 
 #-----------------------------------------------------------------------------
 # main program
