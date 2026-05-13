@@ -42,6 +42,9 @@ struct SCIP_ProbData
    SCIP_Bool             lazycapconss;       //!< set capacity constraints lazy
    int                   maxnvarswhilepric;  //!< maximum number of paths to be generated during pricing
 
+   SCIP_Real             constantcost;       //!< constant cost value; -1 if not used
+   SCIP_Real             constanteff;        //!< constant efficiency value; -1 if not used
+
    // used for standard (single timestep) gmcf solver
    SCIP_CONS**           capconss;           //!< capacity constraint for each edge (used for path formulation)
    SCIP_CONS*            demcons;            //!< demand constraint for super-target (used for path formulation)

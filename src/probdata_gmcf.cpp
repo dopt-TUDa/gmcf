@@ -38,6 +38,8 @@
 
 #define DEFAULT_MAXNPREDEMAND           0         /**<  maximum number of demand nodes such that predemand nodes get stored */
 
+#define DEFAULT_CONSTANTCOST           -1         /**< constant cost value; -1: use costs from input file */
+#define DEFAULT_CONSTANTEFF            -1         /**< constant efficiency value; -1: use effs from input file */
 
 //! init problem data (allocate memory, init variables)
 SCIP_EXPORT
@@ -68,6 +70,10 @@ SCIP_RETCODE GMCFinitProblem(
       &(*probdata)->lazycapconss, TRUE, DEFAULT_LAZYCAPCONSS, nullptr, nullptr) );
    SCIP_CALL( SCIPaddIntParam(scip, "gmcf/maxnvarswhilepric", "maximum number of paths generated per pricinground", \
       &(*probdata)->maxnvarswhilepric, TRUE, DEFAULT_MAXNVARSWHILEPRICING, 0, INT_MAX, nullptr, nullptr) );
+   SCIP_CALL( SCIPaddRealParam(scip, "gmcf/constantcost", "constant cost value; -1: use costs from input file", \
+      &(*probdata)->constantcost, TRUE, DEFAULT_CONSTANTCOST, -1, SCIP_REAL_MAX, nullptr, nullptr) );
+   SCIP_CALL( SCIPaddRealParam(scip, "gmcf/constanteff", "constant efficiency value; -1: use effs from input file", \
+      &(*probdata)->constanteff, TRUE, DEFAULT_CONSTANTEFF, -1, 1, nullptr, nullptr) );
 
    (*probdata)->capconss = nullptr;
    (*probdata)->demcons = nullptr;
@@ -234,6 +240,8 @@ SCIP_RETCODE GMCFtransProblem(
    (*targetdata)->displaysolution = sourcedata->displaysolution;
    (*targetdata)->lazycapconss = sourcedata->lazycapconss;
    (*targetdata)->maxnvarswhilepric = sourcedata->maxnvarswhilepric;
+   (*targetdata)->constantcost = sourcedata->constantcost;
+   (*targetdata)->constanteff = sourcedata->constanteff;
 
    (*targetdata)->capconss = nullptr;
    (*targetdata)->demcons = nullptr;
@@ -521,6 +529,14 @@ SCIP_RETCODE readGMCFInstance(
          SCIP_Real edgecost = getNextReal(str);
          SCIP_Real efficiency = getNextReal(str);
 
+         // update all edge costs to constant value if desired
+         if ( ! SCIPisNegative(scip, probdata->constantcost) )
+            edgecost = probdata->constantcost;
+
+         // update all edge effs to constant value if desired
+         if ( ! SCIPisNegative(scip, probdata->constanteff) )
+            efficiency = probdata->constanteff;
+
          SCIP_CALL( checkEdgeValues(scip, filename, line, buffer, nn, source, target, lowerbound, upperbound, edgecost, efficiency, 0.0) );
 
          size_t s = (size_t)source;
@@ -719,6 +735,12 @@ SCIP_RETCODE readGMCFInstance(
    SCIPinfoMessage(scip, nullptr, "Number of demands:\t\t %zu\n\n", ndemand);
    SCIPinfoMessage(scip, nullptr, "Totalsupply:\t\t %f\n", totalsupply);
    SCIPinfoMessage(scip, nullptr, "Totaldemand:\t\t %f\n\n", totaldemand);
+
+   if ( ! SCIPisNegative(scip, probdata->constantcost) )
+      SCIPinfoMessage(scip, nullptr, "using constant edge cost value:\t\t %f\n", probdata->constantcost);
+
+   if ( ! SCIPisNegative(scip, probdata->constanteff) )
+      SCIPinfoMessage(scip, nullptr, "using constant edge efficiency value:\t %f\n\n", probdata->constanteff);
 
    return SCIP_OKAY;
 }
